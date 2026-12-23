@@ -23,6 +23,8 @@ Receive text, images and files. Incoming voice uses WeCom's transcript. Replies 
 
 Attachments are at most 5 MiB; AMR replies at most 2 MiB. Media has no extra caption. Reuse a received image/file by source index. Protected Linux processing adds PDF/Office excerpts and optional transcription where raw audio is actually available. See [media formats and expiry](docs/media.en.md).
 
+Use `get_wecom_attachment` to read more text by `text_offset`, PDF pages or Office XML parts. WeCom supplies recognized text for incoming voice messages. Keep the original `message_id` and `attachment_index` and pass every field from `next` into the next call. Stop when access expires or `next` is absent.
+
 Preserve binding, the original storage key, database, subscriptions and uncertain outcomes. Account/platform connection and original-dot subscription are separate state layers.
 
 ## Owner notifications
